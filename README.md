@@ -1,6 +1,11 @@
 # PreDati_Waveform
 Analisi forme d'onda con calcolo carica corretta e polarità segnale
 
+In `main_general.py`, `eff_Q` vale 1 se `q_sig` supera `soglia_Q` per un
+canale positivo oppure se è inferiore a `-soglia_Q` per un canale negativo.
+La soglia nel file di configurazione è un valore positivo; l'uguaglianza alla
+soglia non è considerata efficiente.
+
 ## Display delle forme d'onda
 
 Con ROOT e un ambiente grafico disponibili, dalla cartella contenente

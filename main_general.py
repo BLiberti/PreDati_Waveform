@@ -308,7 +308,7 @@ class AnalizzatoreFormaOnda:
                 if len(idx_sorpasso) > 0:
                     t_eff_V = float(tempo_filtrato[idx_sorpasso[0]])
 
-            eff_Q = 1.0 if (abs(q_sig) > soglia_Q) else 0.0
+            eff_Q = 1.0 if (q_sig < -abs(soglia_Q)) else 0.0
 
             soglia_5rm = 5.0 * bck_sig
             eff_5rm = 1.0 if (vmin < -soglia_5rm) else 0.0
