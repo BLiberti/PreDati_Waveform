@@ -1,6 +1,6 @@
 # main_general.py
-# Versione: v42
-# Data ultima modifica: 2026-11-04
+# Versione: v1
+# Data ultima modifica: 2026-12-10
 # Descrizione: RunNumber, descrizione_run, polarità numerica per canale,
 # ID fisici dei canali ricavati dal config e decimazione ROOT per canale.
 # L'analisi usa tutti i punti originali; la decimazione si applica solo
