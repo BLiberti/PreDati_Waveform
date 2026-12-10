@@ -741,7 +741,7 @@ class AnalizzatoreDati:
 
 
 def main():
-    config_path = "config_bin.yaml"
+    config_path = "config_general.yaml"
     analizzatore = AnalizzatoreDati(config_path)
     analizzatore.esegui_analisi_completa()
 
