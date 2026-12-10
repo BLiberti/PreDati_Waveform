@@ -193,6 +193,7 @@ class AnalizzatoreFormaOnda:
                 'q_sig': 0.0,
                 'q_tot': 0.0,
                 'q_peak': 0.0,
+                'q_peak_empty': 0.0,
                 'eff_V': 0.0,
                 't_eff_V': 0.0,
                 'eff_Q': 0.0,
@@ -219,6 +220,16 @@ class AnalizzatoreFormaOnda:
         else:
             q_bck = 0.0
 
+        # Q_PEAK_EMPTY: carica in [tinf - dT, tinf], dopo sottrazione di bck,
+        # divisa per Z (finestra larga dT subito prima del segnale).
+        mask_empty = (tempo >= tinf - dT) & (tempo <= tinf)
+        tempo_empty = tempo[mask_empty]
+        tensione_empty = tensione[mask_empty] - bck
+        if len(tempo_empty) > 1:
+            q_peak_empty = float(np.trapz(tensione_empty, tempo_empty) / Z)
+        else:
+            q_peak_empty = 0.0
+
         # SEGNALE: intervallo [tinf, tsup].
         mask_sig = (tempo >= tinf) & (tempo <= tsup)
         tensione_filtrata = tensione[mask_sig]
@@ -236,6 +247,7 @@ class AnalizzatoreFormaOnda:
                 'q_sig': 0.0,
                 'q_tot': 0.0,
                 'q_peak': 0.0,
+                'q_peak_empty': q_peak_empty,
                 'eff_V': 0.0,
                 't_eff_V': 0.0,
                 'eff_Q': 0.0,
@@ -338,6 +350,7 @@ class AnalizzatoreFormaOnda:
             'q_sig': q_sig,
             'q_tot': q_tot,
             'q_peak': q_peak,
+            'q_peak_empty': q_peak_empty,
             'eff_V': eff_V,
             't_eff_V': t_eff_V,
             'eff_Q': eff_Q,
@@ -602,6 +615,7 @@ class AnalizzatoreDati:
                 'q_sig': np.array([0.0], dtype=np.float32),
                 'q_tot': np.array([0.0], dtype=np.float32),
                 'q_peak': np.array([0.0], dtype=np.float32),
+                'q_peak_empty': np.array([0.0], dtype=np.float32),
                 'eff_V': np.array([0.0], dtype=np.float32),
                 't_eff_V': np.array([0.0], dtype=np.float32),
                 'eff_Q': np.array([0.0], dtype=np.float32),
@@ -700,6 +714,7 @@ class AnalizzatoreDati:
                     params[ch]['q_sig'][0] = p['q_sig']
                     params[ch]['q_tot'][0] = p['q_tot']
                     params[ch]['q_peak'][0] = p['q_peak']
+                    params[ch]['q_peak_empty'][0] = p['q_peak_empty']
                     params[ch]['eff_V'][0] = p['eff_V']
                     params[ch]['t_eff_V'][0] = p['t_eff_V']
                     params[ch]['eff_Q'][0] = p['eff_Q']
